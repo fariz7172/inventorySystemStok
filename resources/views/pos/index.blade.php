@@ -47,7 +47,7 @@
                         <div class="h-28 bg-slate-100 flex items-center justify-center relative group-hover:bg-emerald-50/50 transition-colors overflow-hidden">
                             <!-- Show image if exists -->
                             <template x-if="product.photo">
-                                <img :src="'/storage/' + product.photo" class="w-full h-full object-cover" :alt="product.name">
+                                <img :src="product.photo.startsWith('http') ? product.photo : '{{ asset('storage') }}/' + product.photo" class="w-full h-full object-cover" :alt="product.name">
                             </template>
                             
                             <!-- Show placeholder if no image -->
